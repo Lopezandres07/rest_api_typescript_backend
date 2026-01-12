@@ -13,7 +13,7 @@ export const getProducts = async (_req: Request, res: Response) => {
 
 export const getProductById = async (req: Request, res: Response) => {
   const { id } = req.params
-  const product = await Product.findByPk(id)
+  const product = await Product.findByPk(String(id))
   if (!product) {
     res.status(404).json({
       error: 'Producto no encontrado',
@@ -31,7 +31,7 @@ export const createProduct = async (req: Request, res: Response) => {
 
 export const updateProduct = async (req: Request, res: Response) => {
   const { id } = req.params
-  const product = await Product.findByPk(id)
+  const product = await Product.findByPk(String(id))
   if (!product) {
     res.status(404).json({
       error: 'Producto no encontrado',
@@ -45,7 +45,7 @@ export const updateProduct = async (req: Request, res: Response) => {
 
 export const updateAvailability = async (req: Request, res: Response) => {
   const { id } = req.params
-  const product = await Product.findByPk(id)
+  const product = await Product.findByPk(String(id))
   if (!product) {
     res.status(404).json({
       error: 'Producto no encontrado',
@@ -59,7 +59,7 @@ export const updateAvailability = async (req: Request, res: Response) => {
 
 export const deleteProduct = async (req: Request, res: Response) => {
   const { id } = req.params
-  const product = await Product.findByPk(id)
+  const product = await Product.findByPk(String(id))
   if (!product) {
     res.status(404).json({
       error: 'Producto no encontrado',
